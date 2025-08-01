@@ -1,0 +1,45 @@
+prontera,171,179,6	script	Pastor Albert#m1-1::Marry	60,{
+    OnInit:
+	waitingroom "Get married.",0;
+
+if (getpartnerid()) {
+mes "[Pastor Albert]";
+mes "You're already married!";
+mes "Stop being a hoe!";
+close;
+}
+				getpartymember(getcharid(1));
+                set .@partymembercount,$@partymembercount;
+				if (.@partymembercount == 2) {
+                goto L_nice;
+                }
+                else
+mes "[Pastor Albert]";
+mes "You need to be in a party with your partner.";
+mes "It should only be you and your partner in the party.";
+close;
+
+
+L_nice:
+mes "[Pastor Albert]";
+mes "Do you want to marry your partner?";
+    switch(select("Yes","No")) {
+case 1:
+//atcommand "@marry  getpartymember getcharid(1)) + "";
+getpartymember(getcharid(1));
+if (is_party_leader() == true) {
+//mes $@partymembername$[1];
+atcommand "@marry  "+ $@partymembername$[1] +"";
+//mes "@marry $@partymembername$[1];
+}
+else
+//mes $@partymembername$[0];
+atcommand "@marry  "+ $@partymembername$[0] +"";
+close;
+
+case 2:
+close;
+    }
+}
+
+prt_church,97,100,4	duplicate(Marry)	Pastor Albert#m1-2	60

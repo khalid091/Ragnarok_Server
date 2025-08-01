@@ -1,0 +1,223 @@
+//===== Technoken Script =========================================
+//= Custom Mapflags
+//====== Author: =================================================
+//= Technoken
+//====== Requested By: ============================================
+//= Dysent#8994 : EggRO
+//===== Current Version: =========================================
+//= 1.0
+//===== Compatible With: =========================================
+//= rAthena
+//===== Additional Comments: =====================================
+//=
+//=  This is a private paid modified script
+//=        Please do not redistribute
+//=
+//===== Changelogs: ================================================
+//= 1.0 Initial
+//=================================================================
+-	script	custom_mapflag	-1,{
+	end;
+
+OnInit:
+	bindatcmd "mapallowclass",strnpcinfo(3)+"::OnMapAllowClass",99,99;
+	bindatcmd "mapremoveclass",strnpcinfo(3)+"::OnMapRemoveClass",99,99;
+	bindatcmd "mapallowlist",strnpcinfo(3)+"::OnMapAllowList",99,99;
+	bindatcmd "mapflag",strnpcinfo(3)+"::OnATCmaplag",99,99;
+	end;
+
+OnMapAllowClass:
+	.@name$ = strcharinfo(0);
+
+	if(.@atcmd_numparameters != 2) {
+		message .@name$,"Please enter correct parameters (usage: @mapallowclass <map name> <job id>)";
+		message .@name$,"@mapallowclass failed.";
+		end;
+	}
+
+	.@map$ = .@atcmd_parameters$[0];
+	.@class = .@atcmd_parameters$[1];
+
+	if(strcmp("Unknown Job", jobname(.@class)) == 0) {
+		message .@name$,"Class '"+.@class+"' doesn't exist.";
+		message .@name$,"Please enter correct parameters (usage: @mapallowclass <map name> <job id>)";
+		message .@name$,"@mapallowclass failed.";
+		end;
+	}
+
+	if(getmapusers(.@map$) < 0) {
+		message .@name$,"Map '"+.@map$+"' doesn't exist.";
+		message .@name$,"Please enter correct parameters (usage: @mapallowclass <map name> <job id>)";
+		message .@name$,"@mapallowclass failed.";
+		end;
+	}
+
+	if(.@class == 0) // Convert Novice(0) to class 32 for getarraysize purpose
+		.@class = 32;
+
+	if(inarray(getd("$JobList_"+.@map$), .@class) != -1) {
+		message .@name$,"Job "+(.@class==32?"Novice(0)":jobname(.@class)+"("+.@class+")")+" is already allowed in this map.";
+		message .@name$,"@mapallowclass failed.";
+		end;
+	}
+
+	if(inarray($ALLOW_MAP_LIST$, .@map$) == -1) // add map if it doesnt exist in the array yet
+		$ALLOW_MAP_LIST$[getarraysize($ALLOW_MAP_LIST$)] = .@map$;
+
+	setd "$JobList_"+.@map$+"["+getarraysize(getd("$JobList_"+.@map$))+"]", .@class;
+
+	message .@name$,"Job "+(.@class==32?"Novice(0)":jobname(.@class)+"("+.@class+")")+" is now allowed to enter "+.@map$+".";
+	
+	addrid(5, 1, .@map$);
+	.@class = Class == Job_Novice ? 32 : Class;
+	if(inarray(getd("$JobList_"+strcharinfo(3)), .@class) == -1) {
+		message strcharinfo(0), (.@class==32?"Novice":jobname(.@class))+" class is not allowed on this map.";
+		sleep2 2000;
+		warp "SavePoint", 0, 0;
+	}
+	end;
+
+OnMapRemoveClass:
+	.@name$ = strcharinfo(0);
+
+	if(.@atcmd_numparameters != 2) {
+		message .@name$,"Please enter correct parameters (usage: @mapremoveclass <map name> <job id>)";
+		message .@name$,"@mapremoveclass failed.";
+		end;
+	}
+
+	.@map$ = .@atcmd_parameters$[0];
+	.@class = .@atcmd_parameters$[1];
+
+	if(strcmp("Unknown Job", jobname(.@class)) == 0) {
+		message .@name$,"Class '"+.@class+"' doesn't exist.";
+		message .@name$,"Please enter correct parameters (usage: @mapremoveclass <map name> <job id>)";
+		message .@name$,"@mapremoveclass failed.";
+		end;
+	}
+
+	if(getmapusers(.@map$) < 0) {
+		message .@name$,"Map '"+.@map$+"' doesn't exist.";
+		message .@name$,"Please enter correct parameters (usage: @mapremoveclass <map name> <job id>)";
+		message .@name$,"@mapremoveclass failed.";
+		end;
+	}
+
+	if(.@class == 0) // Convert Novice(0) to class 32 for getarraysize purpose
+		.@class = 32;
+
+	if(inarray(getd("$JobList_"+.@map$), .@class) == -1) {
+		message .@name$,"Job "+(.@class==32?"Novice(0)":jobname(.@class)+"("+.@class+")")+" is not on "+.@map$+" allowed list.";
+		message .@name$,"@mapremoveclass failed.";
+		end;
+	}
+
+	.@idx = inarray(getd("$JobList_"+.@map$), .@class);
+	deletearray getd("$JobList_"+.@map$+"["+.@idx+"]"), 1;
+
+	if(getd("$JobList_"+.@map$+"[0]") == 0) {
+		.@idx = inarray($ALLOW_MAP_LIST$, .@map$);
+		deletearray $ALLOW_MAP_LIST$[.@idx], 1;
+	}
+
+	message .@name$,"Job "+(.@class==32?"Novice(0)":jobname(.@class)+"("+.@class+")")+" has been removed from "+.@map$+" allowed class list.";
+
+	if(inarray($ALLOW_MAP_LIST$, .@map$) == -1)
+		end;
+
+	addrid(5, 1, .@map$);
+	.@class = Class == Job_Novice ? 32 : Class;
+	if(inarray(getd("$JobList_"+strcharinfo(3)), .@class) == -1) {
+		message strcharinfo(0), (.@class==32?"Novice":jobname(.@class))+" class is not allowed on this map.";
+		sleep2 2000;
+		warp "SavePoint", 0, 0;
+	}
+	end;
+
+OnMapAllowList:
+	.@name$ = strcharinfo(0);
+
+	if(.@atcmd_numparameters != 1) {
+		message .@name$,"Please enter correct parameters (usage: @mapallowlist <map name>)";
+		message .@name$,"@mapallowlist failed.";
+		end;
+	}
+
+	.@map$ = .@atcmd_parameters$[0];
+
+	if(getmapusers(.@map$) < 0) {
+		message .@name$,"Map '"+.@map$+"' doesn't exist.";
+		message .@name$,"Please enter correct parameters (usage: @mapallowlist <map name>)";
+		message .@name$,"@mapallowlist failed.";
+		end;
+	}
+
+	if(inarray($ALLOW_MAP_LIST$, .@map$) == -1) {
+		message .@name$,"Map '"+.@map$+"' doesn't have any class restriction.";
+		end;
+	}
+
+	dispbottom "---- Jobs Allowed Inside '"+.@map$+"' ----";
+	.@size = getarraysize(getd("$JobList_"+.@map$));
+	for(.@i = 0; .@i < .@size; .@i++) {
+		.@class = getd("$JobList_"+.@map$+"["+.@i+"]");
+		.@job_name$ = .@class == 32 ? "Novice(0)" : jobname(.@class)+"("+.@class+")";
+		dispbottom "     ~ "+.@job_name$;
+	}
+	end;
+
+OnATCmaplag:
+	atcommand "@mapflag " +implode(.@atcmd_parameters$, " ");
+	.@flag = atoi(.@atcmd_parameters$[1]);
+	if(.@flag > 0 && strcmp(.@atcmd_parameters$[0], "noequip") == 0) {
+		addrid(5, 0, strcharinfo(3));
+		nude;
+		end;
+	}
+	if(.@flag > 0 && strcmp(.@atcmd_parameters$[0], "nomount") == 0) {
+		addrid(5, 0, strcharinfo(3));
+		setriding(0);
+		if(ismounting())
+			setmounting();
+		end;
+	}
+	if(.@flag > 0 && strcmp(.@atcmd_parameters$[0], "nofalcon") == 0) {
+		addrid(5, 0, strcharinfo(3));
+		setfalcon(0);
+		end;
+	}
+	end;
+
+OnPCLoadMapEvent:
+	.@name$ = strcharinfo(0);
+	.@map$ = strcharinfo(3);
+
+	if(getmapflag(.@map$, MF_ABRA_ONLY) && !getskilllv("SA_ABRACADABRA")) {
+		message .@name$, "Only characters with Hocus Pocus Skill are allowed on this map.";
+		sleep2 2000;
+		warp "SavePoint", 0, 0;
+		end;
+	}
+
+	if(getmapflag(.@map$, MF_NOMOUNT)) {
+		setriding(0);
+		if(ismounting())
+			setmounting();
+	}
+
+	if(getmapflag(.@map$, MF_NOFALCON))
+		setfalcon(0);
+
+	if(inarray($ALLOW_MAP_LIST$, .@map$) == -1)
+		end;
+
+	.@class = Class == Job_Novice ? 32 : Class;
+
+	if(inarray(getd("$JobList_"+.@map$), .@class) == -1) {
+		message .@name$, (.@class==32?"Novice":jobname(.@class))+" class is not allowed on this map.";
+		sleep2 2000;
+		warp "SavePoint", 0, 0;
+	}
+	end;
+
+}

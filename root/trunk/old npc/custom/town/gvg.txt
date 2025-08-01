@@ -1,0 +1,46 @@
+///===== eAthena Script =======================================
+//= PvP 
+//===== By: ==================================================
+//= Destinee~
+//===== Description: =========================================
+//= A basic PVP script.
+//===== Additional Comments: =================================
+//= Dont copyright this and claiming that you've made this. Use it only for your own server.
+//============================================================
+
+prontera,146,190,5	script	GVG Warper	4_M_MOC_SOLDIER,{	
+mes "[GVG Warper]";
+mes "Do you want to enter the GVG room?";
+menu "Yes",L_Yes,"No",L_No;
+
+L_Yes:
+next;
+mes "[GVG Warper]";
+mes "Which GVG Room do you want to enter?";
+menu	"GVG Room 1 [" + getmapusers("guild_vs2") + " / 200]",L1;
+	//"PvP Arena 2 [" + getmapusers("force_1-1") + " / 100]",L2,
+	//"PvP Arena 3 [" + getmapusers("force_2-2") + " / 100]",L3;
+
+L1:
+if (getmapusers("guild_vs2") > 99) goto Lsorry;
+	warp "guild_vs2",50,50;
+close;
+
+Lsorry:
+mes "[GVG Warper]";
+mes "Sorry but this GVG Arena is full, maybe you could try another one.";
+close;
+
+L_No:
+close;
+}
+
+//mapflag
+guild_vs2	mapflag	nowarp
+guild_vs2	mapflag	noreturn
+guild_vs2	mapflag	noteleport
+guild_vs2	mapflag	nomemo
+guild_vs2	mapflag	nowarpto
+guild_vs2	mapflag	gvg
+
+paramk,48,103,4	duplicate(GVG Warper)	GVG Warper#VIP	4_M_MOC_SOLDIER

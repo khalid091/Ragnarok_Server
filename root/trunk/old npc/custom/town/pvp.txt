@@ -1,0 +1,97 @@
+///===== eAthena Script =======================================
+//= PvP 
+//===== By: ==================================================
+//= Destinee~
+//===== Description: =========================================
+//= A basic PVP script.
+//===== Additional Comments: =================================
+//= Dont copyright this and claiming that you've made this. Use it only for your own server.
+//============================================================
+
+prontera,149,188,5	script	PvP Warper#p1-1::PVP	730,{
+OnInit:
+	waitingroom "PVP Room",0;	
+	
+mes "[PvP Warper]";
+mes "Do you want to warp to the PvP Arena and fight your enemies?";
+menu "Sure, Bring it on!",L_Yes,"Nah, I'm not ready yet.",L_No;
+
+L_Yes:
+mes "[PvP Warper]";
+mes "Which PvP Arena do you want to enter?";
+menu	"PvP Arena 1 [" + getmapusers("guild_vs3") + " / 50]",L1;
+	//"PvP Arena 2 [" + getmapusers("force_1-1") + " / 100]",L2,
+	//"PvP Arena 3 [" + getmapusers("force_2-2") + " / 100]",L3;
+
+L1:
+if (getmapusers("guild_vs3") > 49) goto Lsorry;
+		warp "guild_vs3",0,0;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+close;
+
+L2:
+if (getmapusers("force_3-1") > 99) goto Lsorry;
+warp "force_1-1",100,100;
+close;
+
+L3:
+if (getmapusers("force_2-2") > 99) goto Lsorry;
+warp "force_2-2",175,150;
+close;
+
+Lsorry:
+mes "[PvP Warper]";
+mes "Sorry but this PvP Arena is full, maybe you could try another one.";
+close;
+
+L_No:
+close;
+}
+
+//mapflag
+guild_vs3	mapflag	nowarp
+guild_vs3	mapflag	noreturn
+guild_vs3	mapflag	noteleport
+guild_vs3	mapflag	nomemo
+guild_vs3	mapflag	nowarpto
+guild_vs3	mapflag	pvp
+//guild_vs3	mapflag	adjust_skill_damage	KN_SPEARBOOMERANG	125
+//guild_vs3	mapflag	adjust_skill_damage	KN_BOWLINGBASH	110
+//guild_vs3	mapflag	adjust_skill_damage	AC_DOUBLE	400
+//guild_vs3	mapflag	adjust_skill_damage	SN_SHARPSHOOTING	200
+//guild_vs3	mapflag	adjust_skill_damage	HT_CLAYMORETRAP	300
+//guild_vs3	mapflag	adjust_skill_damage	HT_BLASTMINE	300
+//guild_vs3	mapflag	adjust_skill_damage	AL_HOLYLIGHT	200
+
+force_1-1	mapflag	nowarp
+force_1-1	mapflag	noreturn
+force_1-1	mapflag	noteleport
+force_1-1	mapflag	nomemo
+force_1-1	mapflag	nowarpto
+
+force_2-2	mapflag	nowarp
+force_2-2	mapflag	noreturn
+force_2-2	mapflag	noteleport
+force_2-2	mapflag	nomemo
+force_2-2	mapflag	nowarpto
+
+
+function	script	dispell	{
+	while ( .@STATUS < 297 ) {
+	if (
+	.@STATUS != SC_WEIGHT50 &&
+	.@STATUS != SC_WEIGHT90 &&
+	.@STATUS != SC_NOCHAT &&
+	.@STATUS != SC_XMAS &&
+	.@STATUS != SC_SUMMER &&
+	.@STATUS != SC_JAILED
+	)
+		sc_end .@STATUS;
+	set .@STATUS, .@STATUS+1;
+	}
+	return;
+}
+

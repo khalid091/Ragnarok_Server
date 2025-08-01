@@ -1,0 +1,6 @@
+userid: s1@eggro@2021
+passwd: p1@eggro@2021
+char_ip: 127.0.0.1
+char_port: 6121
+map_ip: 45.32.122.34
+map_port: 5121

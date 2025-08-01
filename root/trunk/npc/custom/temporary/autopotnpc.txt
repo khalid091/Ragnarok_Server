@@ -1,0 +1,22 @@
+geffen,139,49,4	script	Auto BOP Settings	81,0,0,{
+mes "[Auto BOP Settings]";
+mes "Set the minimum SP % for Box of Panting autopots.";
+//input .@sp;
+bindatcmd "@autopot help";
+close;
+end;
+}
+
+-	script	autopotsp	-1,{
+OnInit:
+	bindatcmd "autopotsp",strnpcinfo(3)+"::OnAtcommand";
+	end;
+OnAtcommand:
+	//mes "Set SP % for Box of Panting autopots.";
+	//input .@sp;
+	//atcommand "@autopot sp 12034 " + .@sp + " 100";
+	atcommand "@autopot";
+	//input .@player$;
+	//atcommand "@nuke " + .@player$;
+	end;
+}

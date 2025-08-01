@@ -1,0 +1,221 @@
+///===== eAthena Script =======================================
+//= PvP 
+//===== By: ==================================================
+//= Destinee~
+//===== Description: =========================================
+//= A basic PVP script.
+//===== Additional Comments: =================================
+//= Dont copyright this and claiming that you've made this. Use it only for your own server.
+//============================================================
+
+prontera,149,188,5	script	PvP Warper#p1-1::PVP	730,{
+OnInit:
+	waitingroom "PVP Room",0;
+
+if(agitcheck() || agitcheck2()){
+mes "[PvP Warper]";
+mes "You cannot enter the PVP room while WoE is ongoing.";
+close;
+}
+	
+else
+mes "[PvP Warper]";
+mes "Do you want to warp to the PvP Arena and fight your enemies?";
+menu "Sure, Bring it on!",L_Yes,"Nah, I'm not ready yet.",L_No,"^9933FFPVP Settings^000000",L_Settings;
+
+L_Yes:
+next;
+mes "[PvP Warper]";
+mes "Which PvP Arena do you want to enter?";
+menu	"PvP Arena 1 [" + getmapusers("guild_vs3") + " / 50]",L1;
+	//"PvP Arena 2 [" + getmapusers("force_1-1") + " / 100]",L2,
+	//"PvP Arena 3 [" + getmapusers("force_2-2") + " / 100]",L3;
+
+L1:
+if (getmapusers("guild_vs3") > 49) goto Lsorry;
+channel_chat("#pvp","Player "+ strcharinfo(0) +" entered the PvP Room.");
+switch( rand(4) ){
+
+default:
+warp "guild_vs3",12,49;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+
+close;
+break;
+
+case 1:
+warp "guild_vs3",87,49;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+
+close;
+break;
+
+case 2:
+warp "guild_vs3",49,87;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+
+close;
+break;
+
+case 3:
+warp "guild_vs3",49,12;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+
+close;
+break;
+}
+		//warp "guild_vs3",0,0;
+		//callfunc("dispell");
+		//sc_end(SC_XMAS);
+		//sc_end(SC_MOVHASTE_HORSE);
+		//sc_end(SC_WEDDING);
+//close;
+
+L2:
+if (getmapusers("force_3-1") > 99) goto Lsorry;
+warp "force_1-1",100,100;
+close;
+
+L3:
+if (getmapusers("force_2-2") > 99) goto Lsorry;
+warp "force_2-2",175,150;
+close;
+
+Lsorry:
+mes "[PvP Warper]";
+mes "Sorry but this PvP Arena is full, maybe you could try another one.";
+close;
+
+L_No:
+close;
+
+L_Settings:
+next;
+mes "Choose your settings.";
+mes "Please keep in mind that this resets after logging off.";
+menu "^006600Auto Resurrection ON^000000",L_resu,"^FF0000Auto Resurrection OFF^000000",L_resuoff;
+
+L_resu:
+set @resu,1;
+next;
+mes "Auto Resurrection turned ON.";
+dispbottom "Auto Resurrection turned ON for this login session (resets when you log off and character select.";
+close;
+
+L_resuoff:
+set @resu,2;
+next;
+mes "Auto Resurrection turned OFF.";
+dispbottom "Auto Resurrection turned OFF."; 
+close;
+}
+
+//mapflag
+guild_vs3	mapflag	nowarp
+guild_vs3	mapflag	noreturn
+//guild_vs3	mapflag	noteleport
+guild_vs3	mapflag	nomemo
+guild_vs3	mapflag	nowarpto
+guild_vs3	mapflag	pvp
+
+force_1-1	mapflag	nowarp
+force_1-1	mapflag	noreturn
+force_1-1	mapflag	noteleport
+force_1-1	mapflag	nomemo
+force_1-1	mapflag	nowarpto
+
+force_2-2	mapflag	nowarp
+force_2-2	mapflag	noreturn
+force_2-2	mapflag	noteleport
+force_2-2	mapflag	nomemo
+force_2-2	mapflag	nowarpto
+
+
+function	script	dispell	{
+	while ( .@STATUS < 297 ) {
+	if (
+	.@STATUS != SC_WEIGHT50 &&
+	.@STATUS != SC_WEIGHT90 &&
+	.@STATUS != SC_NOCHAT &&
+	.@STATUS != SC_XMAS &&
+	.@STATUS != SC_SUMMER &&
+	.@STATUS != SC_JAILED
+	)
+		sc_end .@STATUS;
+	set .@STATUS, .@STATUS+1;
+	}
+	return;
+}
+
+-	script	pvp_deadsavept	-1,{
+OnPCDieEvent:
+	if(strcharinfo(3) == "guild_vs3"){
+        if (@resu == 1){
+	dispbottom "Auto Resurrecting in 2 seconds.";
+	sleep2 2000;
+switch( rand(4) ){
+
+default:
+warp "guild_vs3",12,49;
+	percentheal 100,100;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+
+close;
+break;
+
+case 1:
+warp "guild_vs3",87,49;
+	percentheal 100,100;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+
+close;
+break;
+
+case 2:
+warp "guild_vs3",49,87;
+	percentheal 100,100;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+
+close;
+break;
+
+case 3:
+warp "guild_vs3",49,12;
+	percentheal 100,100;
+		callfunc("dispell");
+		sc_end(SC_XMAS);
+		sc_end(SC_MOVHASTE_HORSE);
+		sc_end(SC_WEDDING);
+
+close;
+break;
+}
+	} else {
+	sleep2 500;
+	warp "SavePoint", 0, 0;
+}
+	}
+end;
+}
+

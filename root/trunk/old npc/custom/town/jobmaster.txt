@@ -1,0 +1,403 @@
+prontera,162,188,4 	script	Job Changer	715,{	
+	
+mes "What Class would you like to be, Master?";
+next;
+menu "Lord Knight",LK,"Paladin",PAL,"High Priest",HIGHP,"Champion",CH,"Sniper",SN,"Clown/Gypsy",CG,"High Wizard",HW,"Professor",PR,"Assassin Cross",ASX,"Stalker",ST,"Whitesmith",WS,"Creator",CRE,"Ninja",NIN,"Gunslinger",GUN,"Star Gladiator",SG,"Soul Linker",SL,"Baby Knight",BK,"Baby Assassin",BAS,"Baby Crusader",BC,"Baby Wizard",BW,"Baby Priest",BP,"Baby Monk",BM,"Baby Hunter",BH,"Baby Blacksmith",BBL,"Baby Sage",BS,"Baby Rogue",BR,"Baby Alchemist",BAL,"Baby Bard/Dancer",BBD;
+	
+LK:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4002";
+	set JobLevel, 120;
+	atcommand "@job 4008";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+PAL:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4002";
+	set JobLevel, 120;
+	atcommand "@job 4015";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+end;
+
+HIGHP:	
+atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4005";
+	set JobLevel, 120;
+	atcommand "@job 4009";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+end;
+
+CH:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4005";
+	set JobLevel, 120;
+	atcommand "@job 4016";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+SN:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4004";
+	set JobLevel, 120;
+	atcommand "@job 4012";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+end;
+
+CG:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4004";
+	set JobLevel, 120;
+	atcommand "@job 4020";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+HW:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4003";
+	set JobLevel, 120;
+	atcommand "@job 4010";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+PR:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4003";
+	set JobLevel, 120;
+	atcommand "@job 4017";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+ASX:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4007";
+	set JobLevel, 120;
+	atcommand "@job 4013";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+end;
+
+ST:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4007";
+	set JobLevel, 120;
+	atcommand "@job 4018";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+WS:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4006";
+	set JobLevel, 120;
+	atcommand "@job 4011";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+end;
+
+CRE:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4006";
+	set JobLevel, 120;
+	atcommand "@job 4019";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+NIN:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 25";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+end;
+
+GUN:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 24";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+SG:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4046";
+	set JobLevel, 120;
+	atcommand "@job 4047";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	
+	goto gotocity;
+end;
+
+SL:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4046";
+	set JobLevel, 120;
+	atcommand "@job 4049";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+end;
+
+BK:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4024";
+	set JobLevel, 120;
+	atcommand "@job 4030";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BAS:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4029";
+	set JobLevel, 120;
+	atcommand "@job 4035";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+BC:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4024";
+	set JobLevel, 120;
+	atcommand "@job 4037";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BW:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4025";
+	set JobLevel, 120;
+	atcommand "@job 4032";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BP:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4027";
+	set JobLevel, 120;
+	atcommand "@job 4031";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BM:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4027";
+	set JobLevel, 120;
+	atcommand "@job 4038";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+
+BH:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4026";
+	set JobLevel, 120;
+	atcommand "@job 4034";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BBL:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4028";
+	set JobLevel, 120;
+	atcommand "@job 4033";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BS:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4025";
+	set JobLevel, 120;
+	atcommand "@job 4039";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BR:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4029";
+	set JobLevel, 120;
+	atcommand "@job 4040";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BAL:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4028";
+	set JobLevel, 120;
+	atcommand "@job 4041";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+
+	goto gotocity;
+
+end;
+BBD:	atcommand "@job 4001";
+	set JobLevel, 10;
+	atcommand "@job 4026";
+	set JobLevel, 120;
+	atcommand "@job 4043";
+	set JobLevel, 120;
+	set BaseLevel, 500;
+	atcommand "@reset";
+	atcommand "@allskills";
+	atcommand "@allskills";
+	goto gotocity;
+
+end;
+
+
+gotocity:
+	
+savepoint "prontera",155,186;
+        warp "prontera",155,186;
+	
+end;
+}

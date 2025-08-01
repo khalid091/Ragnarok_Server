@@ -1,0 +1,6 @@
+// Internal default is limited to 128 lines.  If you need more, you will need to modify the MOTD_LINE_SIZE definition in pc.cpp
+Welcome to Ghetto RO!
+This is a donation-free WoE server with Daily WoE.
+[WoE Schedule]
+[FE WoE] Sunday - Thursday: 9-10 PM +8 GMT
+[SE WoE] Friday - Saturday: 10-11 PM +8 GMT

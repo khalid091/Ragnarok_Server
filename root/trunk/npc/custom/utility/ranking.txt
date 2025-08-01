@@ -1,0 +1,166 @@
+//===== Technoken Script =========================================
+//= Ranking NPC
+//====== Author: =================================================
+//= Technoken
+//====== Requested By: ============================================
+//= Dysent#8994 : EggRO
+//===== Current Version: =========================================
+//= 1.0
+//===== Compatible With: =========================================
+//= rAthena
+//===== Additional Comments: =====================================
+//=
+//=  This is a private paid modified script
+//=        Please do not redistribute
+//=
+//===== Changelogs: ================================================
+//= 1.0 Initial
+//=================================================================
+prontera,142,186,4	script	Ranking Board	4_BOARD3,{
+	function View_Rankings;
+	mes "[Ranking Board]";
+	mes "What do you want to check?"; 
+	next;
+	.@type = 0;
+	switch(select(
+		"~ My Statistics",
+		"~ View Top Players",
+		"~ View Top Guilds",
+		(getgmlevel() >= 99) ? "~ ^ff0000[GM MENU] Clear Data^000000":""
+	)) {
+		case 1: // My Statistics
+			.@cid = getcharid(0);
+			query_sql("SELECT COUNT(`id`) FROM `kd_ranking` WHERE `type` = 1 && `char_id` = "+.@cid+" GROUP BY `char_id`", .@total_pvp_kills);
+			query_sql("SELECT COUNT(`id`) FROM `kd_ranking` WHERE `type` = 1 && `killed_char_id` = "+.@cid+" GROUP BY `killed_char_id`", .@total_pvp_deaths);
+			query_sql("SELECT COUNT(`id`) FROM `kd_ranking` WHERE `type` = 0 && `char_id` = "+.@cid+" GROUP BY `char_id`", .@total_gvg_kills);
+			query_sql("SELECT COUNT(`id`) FROM `kd_ranking` WHERE `type` = 0 && `killed_char_id` = "+.@cid+" GROUP BY `killed_char_id`", .@total_gvg_deaths);
+			mes "GVG Kills : ^777777"+ .@total_gvg_kills+"^000000";
+			mes "GVG Deaths : ^777777"+ .@total_gvg_deaths+"^000000";
+			mes "PVP Kills : ^777777"+ .@total_pvp_kills+"^000000";
+			mes "PVP Deaths : ^777777"+ .@total_pvp_deaths+"^000000";
+			mes "Total Kills : ^777777"+ (.@total_gvg_kills + .@total_pvp_kills)+"^000000";
+			mes "Total Deaths : ^777777"+ (.@total_gvg_deaths + .@total_pvp_deaths)+"^000000";
+			close;
+		case 3: // View Top Guilds
+			.@type = -1;
+		case 2: // View Top Players
+			if(.@type != -1)
+				.@type = select("~ GVG","~ PVP") - 1;
+			switch(select("~ Top 10 All Time","~ Top 10 Daily","~ Top 10 Weekly","~ Top 10 Monthly")) {
+				case 1: View_Rankings("All Time","YEAR(`time`) = YEAR(CURDATE())",10,.@type); break;
+				case 2: View_Rankings("Daily","DATE(`time`) = CURDATE() AND YEAR(`time`) = YEAR(CURDATE())",10,.@type); break;
+				case 3: View_Rankings("Weekly","WEEKOFYEAR(`time`) = WEEKOFYEAR(CURDATE()) AND YEAR(`time`) = YEAR(CURDATE())",10,.@type); break;
+				case 4: View_Rankings("Monthly","MONTH(`time`) = MONTH(CURDATE()) AND YEAR(`time`) = YEAR(CURDATE())",10,.@type); break;
+			}
+			end;
+		case 4:
+			mes "Clearing data will delete";
+			mes "Ranking data logs to clear some SQL space";
+			next;
+			select("Sure No problem");
+			message strcharinfo(0), "Deleting...";
+			progressbar "", 5;
+			mes "All ranking data logs has been cleared..";
+			query_sql("TRUNCATE TABLE `kd_ranking`");
+			query_sql("TRUNCATE TABLE `guild_ranking`");
+			close;
+	}
+	end;
+
+OnHour0000: // Monthly Reset
+	if(gettime(DT_DAYOFMONTH) == 1) {
+		query_sql("TRUNCATE TABLE `kd_ranking`");
+		query_sql("TRUNCATE TABLE `guild_ranking`");
+	}
+	end;
+
+OnPCKillEvent:
+	//if(getgmlevel() > 5)
+	//	end;
+
+	.@guild_id = getcharid(2);
+	getmapxy(.@map$, .@x, .@y, BL_PC);
+
+	if(.@guild_id && getmapflag(.@map$, MF_GVG) && (agitcheck() || agitcheck2() || agitcheck3()))
+		.@type = 0;
+	else if(getmapflag(.@map$, MF_PVP) || checkcell(.@map$, .@x, .@y, CELL_CHKPVP))
+		.@type = 1;
+	else
+		end;
+
+	.@killedrid = killedrid;
+
+	if(.@killedrid == getcharid(3)) // Anti Suicide
+		end; 
+
+	.@killed$ = rid2name(.@killedrid);
+	.@killed_cid = getcharid(0, .@killed$);
+
+	query_sql("INSERT INTO `kd_ranking` (`char_id`,`killed_char_id`,`type`) VALUES ("+getcharid(0)+","+.@killed_cid+","+.@type+")");
+	if(.@type == 0 && .@guild_id) { // only update guild ranking during woe time and inside gvg map
+		if((.@killed_gid = getcharid(2, .@killed$)) != 0) // only update guild ranking when both party has a guild
+			query_sql("INSERT INTO `guild_ranking` (`guild_id`,`killed_guild_id`) VALUES ("+getcharid(2)+","+.@killed_gid+")");
+	}
+	end;
+
+	function	View_Rankings	{
+		.@title$ = getarg(0,"");
+		.@sql$ = getarg(1,"");
+		.@limit = getarg(2,10);
+		.@type = getarg(3);
+		if(.@type == -1) {
+			.@mode$ = "Guild";
+			.@table$ = "guild_ranking";
+			.@type$ = "`killed_guild_id`";
+			.@nb = query_sql("SELECT `guild_ranking`.`guild_id`, c.name, COUNT(`guild_ranking`.`id`) AS `total` FROM `guild_ranking` INNER JOIN `guild` c ON c.`guild_id` = `guild_ranking`.`guild_id` WHERE "+.@sql$+" GROUP BY `guild_ranking`.`guild_id` ORDER BY `total` DESC LIMIT "+.@limit, .@cid, .@name$, .@total);
+		} else {
+			.@mode$ = .@type ? "PVP Hunters" : "GVG Hunters";
+			.@table$ = "kd_ranking";
+			.@type$ = "`killed_char_id`";
+			.@nb = query_sql("SELECT `" + .@table$ + "`.`char_id`, c.name, COUNT(`" + .@table$ + "`.`id`) AS `total` FROM `" + .@table$ + "` INNER JOIN `char` c ON c.`char_id` = `" + .@table$ + "`.`char_id` WHERE "+.@sql$+" AND `type` = "+.@type+" GROUP BY `" + .@table$ + "`.`char_id` ORDER BY `total` DESC LIMIT "+.@limit, .@cid, .@name$, .@total);
+		}
+
+		mes "^777777-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-^000000";
+		mes "^777777Top "+.@limit+" "+.@title$+" "+.@mode$+"^000000";
+		mes "^777777-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-^000000";
+
+		if(!.@nb) {
+			mes "^ff0000No data found...^000000";
+			close;
+		}
+
+		for ( .@i = 0; .@i < .@nb; .@i++ ) {
+			query_sql("SELECT COUNT(`id`) FROM "+.@table$+" WHERE "+.@sql$+" AND "+.@type$+" = "+.@cid[.@i]+" GROUP BY "+.@type$, .@deaths);
+			mes "^777777Top "+(.@i+1)+" -^000000 ^0000ff"+ .@name$[.@i] +"^000000 ^777777~^000000 ^ff0000"+ .@total[.@i] +"^000000 ^777777kill" + ((.@total[.@i]>1)?"s":"")+" / "+.@deaths+" death"+((.@deaths>1)?"s":"") +"^000000";
+		}
+		close;
+	}
+
+OnInit:
+	query_sql("SHOW TABLES LIKE 'kd_ranking'", .@kd_ranking$);
+	if (.@kd_ranking$[0] == "") {
+		debugmes "MySQL - Creating `kd_ranking` table ...";  // create table the first time
+		.@sql$ = "CREATE TABLE IF NOT EXISTS `kd_ranking` ( "
+				+"`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, "
+				+"`char_id` INT(11) UNSIGNED NOT NULL DEFAULT '0', "
+				+"`killed_char_id` INT(11) UNSIGNED NOT NULL DEFAULT '0', "
+				+"`time` TIMESTAMP NOT NULL DEFAULT NOW(), "
+				+"`type` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0', " // 0: GVG | 1: PVP
+				+"PRIMARY KEY (`id`)) ENGINE=InnoDB";
+		query_sql(.@sql$);
+	}
+
+	query_sql("SHOW TABLES LIKE 'guild_ranking'", .@guild_ranking$);
+	if (.@guild_ranking$[0] == "") {
+		debugmes "MySQL - Creating `guild_ranking` table ...";  // create table the first time
+		.@sql$ = "CREATE TABLE IF NOT EXISTS `guild_ranking` ( "
+				+"`id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, "
+				+"`guild_id` INT(11) UNSIGNED NOT NULL DEFAULT '0', "
+				+"`killed_guild_id` INT(11) UNSIGNED NOT NULL DEFAULT '0', "
+				+"`time` TIMESTAMP NOT NULL DEFAULT NOW(), "
+				+"PRIMARY KEY (`id`)) ENGINE=InnoDB";
+		query_sql(.@sql$);
+	}
+	end;
+
+}

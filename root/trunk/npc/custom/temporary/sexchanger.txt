@@ -1,0 +1,23 @@
+prontera,164,170,4	script	Sex Changer	923,{
+mes "[Sex Changer]";
+mes "Do you want to change your character's sex?";
+menu "Yes.",wew,"No.",awit;
+
+wew:
+next;
+mes "[Sex Changer]";
+mes "Are you sure?";
+menu "Yes!",yessir,"No!",awit;
+
+
+yessir:
+next;
+atcommand "@changecharsex";
+close;
+
+awit:
+close;
+
+
+end;
+}

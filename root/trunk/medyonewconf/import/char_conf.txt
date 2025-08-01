@@ -1,0 +1,9 @@
+userid: s1@eggro@2021
+passwd: p1@eggro@2021
+server_name: EggRO
+login_ip: 127.0.0.1
+login_port: 6900
+char_ip: 45.32.122.34
+char_port: 6121
+char_del_delay: 0
+pincode_enabled: no

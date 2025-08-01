@@ -1,0 +1,138 @@
+//===== Technoken Script =========================================
+//= Custom Atcommands
+//====== Author: =================================================
+//= Technoken
+//====== Requested By: ============================================
+//= Dysent#8994 : EggRO
+//===== Current Version: =========================================
+//= 1.0
+//===== Compatible With: =========================================
+//= rAthena
+//===== Additional Comments: =====================================
+//=
+//=  This is a private paid modified script
+//=        Please do not redistribute
+//=
+//===== Changelogs: ================================================
+//= 1.0 Initial
+//=================================================================
+-	script	custom_atcommands	-1,{
+	end;
+
+OnInit:
+	bindatcmd "repairmap",strnpcinfo(3)+"::OnATCrepairmap",99,99;
+	bindatcmd "happyjoymap",strnpcinfo(3)+"::OnATChjm",99,99;
+	bindatcmd "hjm",strnpcinfo(3)+"::OnATChjm",99,99;
+	bindatcmd "healall",strnpcinfo(3)+"::OnATChealall",99,99;
+	bindatcmd "maprecall",strnpcinfo(3)+"::OnATCmaprecall",99,99;
+	bindatcmd "hold", strnpcinfo(3)+"::OnAtHold";
+
+
+	bindatcmd "debuff",strnpcinfo(3)+"::OnATCdebuff",99,99;
+	// List of buffs that will be removed after @debuff
+	setarray .Debuff,
+		SC_BLESSING,
+		SC_INCREASEAGI,
+		SC_KYRIE,
+		SC_MAGNIFICAT,
+		SC_GLORIA,
+		SC_ADRENALINE,
+		SC_WEAPONPERFECTION,
+		SC_OVERTHRUST,
+		SC_MAXIMIZEPOWER,
+		SC_LOUD;
+
+
+	bindatcmd "mapdispell",strnpcinfo(3)+"::OnATCmapdispell",99,99;
+	// List of buffs that will be removed after @mapdispell
+	setarray .MapDispell,
+		SC_INCSTR,
+		SC_INCAGI,
+		SC_INCVIT,
+		SC_INCDEX,
+		SC_INCLUK,
+		SC_CP_WEAPON,
+		SC_CP_SHIELD,
+		SC_CP_ARMOR,
+		SC_CP_HELM,
+		SC_BLESSING,
+		SC_INCREASEAGI,
+		SC_KYRIE,
+		SC_MAGNIFICAT,
+		SC_GLORIA,
+		SC_ADRENALINE,
+		SC_WEAPONPERFECTION,
+		SC_OVERTHRUST,
+		SC_MAXIMIZEPOWER,
+		SC_LOUD;
+	end;
+
+OnATCrepairmap:
+	.@map$ = strcharinfo(3);
+	.@origin = getcharid(3);
+	addrid(5, 0, .@map$);
+	if(getcharid(3) == .@origin)
+		end;
+	repairall;
+	end;
+
+OnATChjm:
+	.@map$ = strcharinfo(3);
+	.@origin = getcharid(3);
+	addrid(5, 0, .@map$);
+	if(getcharid(3) == .@origin)
+		end;
+	emotion rand(87), getcharid(3);
+	end;
+
+OnATChealall:
+	.@map$ = strcharinfo(3);
+	.@origin = getcharid(3);
+	addrid(5, 0, .@map$);
+	if(getcharid(3) == .@origin)
+		message strcharinfo(0), "All characters within '"+.@map$+"' were fully healed.";
+	percentheal 100,100;
+	end;
+
+OnATCmaprecall:
+	getmapxy(.@map$,.@x,.@y,BL_PC);
+	setd "$@MR_"+.@map$+"_X", .@x;
+	setd "$@MR_"+.@map$+"_Y", .@y;
+	.@origin = getcharid(3);
+	addrid(5, 0, .@map$);
+	if(getcharid(3) == .@origin) {
+		message strcharinfo(0), "All characters within '"+.@map$+"' were recalled.";
+		end;
+	}
+	.@map$ = strcharinfo(3);
+	warp .@map$, getd("$@MR_"+.@map$+"_X"), getd("$@MR_"+.@map$+"_Y");
+	end;
+
+OnATCdebuff:
+	.@debuff = true;
+OnATCmapdispell:
+	if(.@debuff != true) {
+		.@size = getarraysize(.MapDispell);
+		copyarray .@STATUS, .MapDispell, .@size;
+	} else {
+		.@size = getarraysize(.Debuff);
+		copyarray .@STATUS, .Debuff, .@size;
+	}
+	.@map$ = strcharinfo(3);
+	.@origin = getcharid(3);
+	addrid(5, 0, .@map$);
+	if(getcharid(3) == .@origin)
+		end;
+	.@i = 0;
+	while(.@i < .@size) {
+		sc_end .@STATUS[.@i];
+		.@i++;
+	}
+	end;
+
+OnAtHold:
+	@HOLD = @HOLD ? false : true;
+	message strcharinfo(0), "Hold mode is "+(@HOLD ? "ON":"OFF");
+	pcblockmove getcharid(3), @HOLD ? 1 : 0;
+	end;
+}

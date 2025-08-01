@@ -1,0 +1,46 @@
+-	script	fast_type_main	-1,{
+	OnInit:
+		bindatcmd("create", strnpcinfo(3)+"::OnCreate", 99, 99);
+		bindatcmd("end", strnpcinfo(3)+"::OnEnd", 99, 99);
+		bindatcmd("type", strnpcinfo(3)+"::OnAtcommand",0, 99);
+		end;
+ 
+	OnCreate:
+		if (.@atcmd_numparameters) {
+			.status = 1;
+			.event_type_size = .@atcmd_numparameters;
+			deletearray .event_type$;
+			copyarray .event_type$, .@atcmd_parameters$, .event_type_size;	
+			initnpctimer;
+		}
+		end;
+ 
+	OnAtcommand:
+		if (.status && .event_type_size) {
+			if (implode(.event_type$, " ") == implode(.@atcmd_parameters$, " ")) {
+				channel_chat("#event","[Type Event] "+strcharinfo(0)+" won the game.");
+				//announce "<Type Event> "+strcharinfo(0)+" won the game.", bc_all;
+				getitem 7539,1;
+				donpcevent strnpcinfo(3)+"::OnEnd";
+			}
+		}
+		end;
+ 
+	OnEnd:
+		if (.status)
+			//announce "<Type Event> Event ended.", bc_all;
+			channel_chat("#event","[Type Event] Event ended.");
+		stopnpctimer;
+		.status = 0;
+		deletearray .event_type$;
+		end;
+ 
+	OnTimer1000:
+		//announce "<Type Event> First player to type '@type "+implode(.event_type$, " ")+"' wins the game.", bc_all;
+		channel_chat("#event","[Type Event] First player to type '@type "+implode(.event_type$, " ")+"' wins the game.");
+		end;
+ 
+	OnTimer10000:
+		setnpctimer 0;
+		end;
+}

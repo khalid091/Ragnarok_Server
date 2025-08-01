@@ -1,0 +1,98 @@
+prontera,162,193,4	script	Healer#h1-1::Heal	936,{
+
+
+	set .@time, 300000; // the buff last 5 minutes
+
+	sc_end sc_stone;
+	sc_end sc_freeze;
+	sc_end sc_sleep;
+	sc_end sc_curse;
+	sc_end sc_silence;
+	sc_end sc_confusion;
+	sc_end sc_blind;
+	sc_end sc_bleeding;
+	sc_end sc_decreaseagi;
+	sc_end sc_poison;
+	sc_end sc_hallucination;
+	sc_end sc_stripweapon;
+	sc_end sc_striparmor;
+	sc_end sc_striphelm;
+	sc_end sc_stripshield;
+	sc_end sc_changeundead;
+	sc_end sc_orcish;
+	sc_end sc_berserk;
+	sc_end sc_ske;
+	sc_end sc_swoo;
+	sc_end sc_ska;
+	sc_end NPC_CRITICALWOUND;
+	sc_end SC_STEELBODY;
+
+	//sc_start SC_CONCENTRATE, .@time, 10;
+	sc_start SC_BLESSING, .@time, 10;
+	sc_start SC_INCREASEAGI, .@time, 10;
+	//sc_start SC_IMPOSITIO, .@time, 5;
+	//sc_start SC_SUFFRAGIUM, .@time, 3;
+	//sc_start SC_KYRIE, .@time, 10;
+	//sc_start SC_MAGNIFICAT, .@time, 5;
+	//sc_start SC_GLORIA, .@time, 5;
+	//sc_start SC_WINDWALK, .@time, 5;
+
+
+	set .@ori, countitem(756);
+	if ( .@ori >= 5 ) {
+		getitem 984, .@ori / 5;
+		delitem 756, .@ori / 5 * 5;
+		message strcharinfo(0), "Refined "+ ( .@ori / 5 * 5 ) +" Oridecon Stones, got "+ ( .@ori / 5 ) +" Oridecons.";
+	}
+	set .@elu, countitem(757);
+	if ( .@elu >= 5 ) {
+		getitem 985, .@elu / 5;
+		delitem 757, .@elu / 5 * 5;
+		message strcharinfo(0), "Refined "+ ( .@elu / 5 * 5 ) +" Elunium Stones, got "+ ( .@elu / 5 ) +" Eluniums.";
+	}
+
+	while ( getbrokenid(1) && zeny >= 5000 ) {
+		set .@rcount, .@rcount +1 ;
+		set zeny, zeny - 5000;
+		repair 1;
+	}
+	if ( .@rcount )
+		message strcharinfo(0), "Repaired "+ .@rcount +" Items.";
+
+	getinventorylist;
+	for( set .@i,0; .@i < @inventorylist_count; set .@i, .@i + 1 ) {
+		if ( @inventorylist_identify[.@i] == 1 )
+			continue;
+		else if ( getskilllv(40) == 1 && sp >= 10 )
+			heal 0,0; // lol... this is supposed to reduce their SP by 10, whatever
+		else if ( countitem(611) )
+			delitem 611,1;
+		else if ( getskilllv(224) && zeny >= ( 100 - ( 5 + 4 * getskilllv(224) ) )* 2/5 )
+			set zeny, zeny - ( 100 - ( 5 + 4 * getskilllv(224) ) )* 2/5;
+		else if ( getskilllv(37) && zeny >= ( 100 - ( 5 + 2 * getskilllv(37) ) )* 2/5 )
+			set zeny, zeny - ( 100 - ( 5 + 2 * getskilllv(37) ) )* 2/5;
+		else if ( zeny >= 40 )
+			set zeny, zeny - 40;
+		else
+			break;
+		delitem2 @inventorylist_id[.@i],1,0,0,0,0,0,0,0;
+		getitem @inventorylist_id[.@i],1;
+		set .@icount, .@icount +1 ;
+	}
+	if ( .@icount )
+		message strcharinfo(0), "Identified "+ .@icount +" Items.";
+
+	//if ( isequippedcnt(4128) >= 1 ) // if your server needs 2 GTB to immune, set to 2 instead of 1
+		//dispbottom "[Healer] Please unequip your Golden Thief Bug card to get full buff.";
+
+	percentheal 100,100;
+	
+	end;
+}
+
+prontera,140,173,4	duplicate(Heal)	Healer#h1-2	936
+gonryun,156,122,5	duplicate(Heal)	Healer#h1-3	936
+geffen,139,55,4	duplicate(Heal)	Healer#h1-4	936
+geffen,86,67,4	duplicate(Heal)	Healer#h1-5	936
+prontera,124,168,4	duplicate(Heal)	Healer#h1-6	936
+ayothaya,154,121,4	duplicate(Heal)	Healer#h1-7	936

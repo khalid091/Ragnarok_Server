@@ -1,0 +1,83 @@
+//===== rAthena Script =======================================
+//= Paid Script
+//===== By: ==================================================
+//= Sader1992
+//= https://sader1992.com/
+//= https://rathena.org/board/profile/30766-sader1992/
+//===== Compatible With: =====================================
+//= rAthena Project
+//============================================================
+//= Date: 09-12-2021
+//============================================================
+//= you can add more ranks by adding more npcs duplicates 'pvp_rk_st_main' and increase '.max_statue'
+//============================================================
+-	script	::pvp_rk_st_main	-1,{
+	.@r = atoi(replacestr(strnpcinfo(3), "pvp_rk_st_", "")) - 1;
+	mes "^FF8000[ Top PVP ]^000000";
+	mes "^0055FFPlayer Name^000000 : " + getvariableofnpc(.name$[.@r],.m$);
+	mes "^0055FFKills^000000 : " + getvariableofnpc(.kills[.@r],.m$);
+	mes "^0055FFDeaths^000000 : " + getvariableofnpc(.death[.@r],.m$);
+end;
+
+OnInit:
+	.m$ = "pvp_rank_statue_main";
+	hideonnpc(strnpcinfo(3));
+end;
+}
+
+prontera,143,229,5	duplicate(pvp_rk_st_main)	::pvp_rk_st_1	94//1st
+prontera,145,231,5	duplicate(pvp_rk_st_main)	::pvp_rk_st_2	94//2nd
+prontera,141,227,5	duplicate(pvp_rk_st_main)	::pvp_rk_st_3	94//3rd
+prontera,147,233,5	duplicate(pvp_rk_st_main)	::pvp_rk_st_4	94//4th
+prontera,139,225,5	duplicate(pvp_rk_st_main)	::pvp_rk_st_5	94//5th
+
+-	script	::pvp_rank_statue_main	-1,{
+
+OnInit:
+	.db_name$ = "kd_ranking";
+	.max_statue = 5;//if you increase it , you need to add more npc duplicate above , and at the end is the rank number!
+	initnpctimer;
+	startnpctimer;
+	sleep 10;
+OnTimer10000://10 seconds
+	freeloop(1);
+	.@size = query_sql("SELECT `" + .db_name$ + "`.`char_id`, COUNT(`" + .db_name$ + "`.`id`) AS `total` FROM `" + .db_name$ + "` WHERE `type` = '1' GROUP BY `" + .db_name$ + "`.`char_id` ORDER BY `total` DESC LIMIT " + .max_statue, .@char_id, .@value);
+	if(!.@size){
+		for(.@i=0;.@i<.max_statue;.@i++){
+			.@npc_name$ = "pvp_rk_st_" + (.@i+1);
+			hideonnpc(.@npc_name$);
+		}
+		setnpctimer 0;
+	}
+	for(.@i=0;.@i<.max_statue;.@i++){
+		if(.@value[.@i]){
+			.@exist = query_sql("SELECT `name`,`class`,`hair`,`hair_color`,`clothes_color`,`weapon`,`shield`,`head_top`,`head_mid`,`head_bottom`,`robe`,`sex` FROM `char` WHERE `char_id` = '" + .@char_id[.@i] + "'", .@name$, .@class, .@hair, .@hair_color, .@clothes_color, .@weapon, .@shield, .@head_top, .@head_mid, .@head_bottom, .@robe, .@sex$ );
+			.@npc_name$ = "pvp_rk_st_" + (.@i+1);
+			if((.@npc_id = getnpcid(0,.@npc_name$))){
+				if(.@exist){
+					hideoffnpc(.@npc_name$);
+					setnpcdisplay(.@npc_name$, "[ PVP Top " + (.@i+1) + " ] " + .@name$,.@class);
+					setunitdata(.@npc_id, UNPC_SEX, ((.@sex$ == "M") ? 1:0));
+					setunitdata(.@npc_id, UNPC_HAIRSTYLE,.@hair);
+					setunitdata(.@npc_id, UNPC_HAIRCOLOR,.@hair_color);
+					setunitdata(.@npc_id, UNPC_CLOTHCOLOR,.@clothes_color);
+					setunitdata(.@npc_id, UNPC_WEAPON,.@weapon);
+					setunitdata(.@npc_id, UNPC_SHIELD,.@shield);
+					setunitdata(.@npc_id, UNPC_HEADTOP,.@head_top);
+					setunitdata(.@npc_id, UNPC_HEADMIDDLE,.@head_mid);
+					setunitdata(.@npc_id, UNPC_HEADBOTTOM,.@head_bottom);
+					setunitdata(.@npc_id, UNPC_ROBE,.@robe);
+					.rank[.@i] = (.@i+1);
+					.name$[.@i] = .@name$;
+					.kills[.@i] = .@value[.@i];
+		query_sql("SELECT COUNT(`" + .db_name$ + "`.`id`) AS `total` FROM `" + .db_name$ + "` WHERE `type` = '1' AND `killed_char_id` = '" + .@char_id[.@i] + "'", .@vl);
+			.death[.@i] = .@vl;
+				}else{
+					hideonnpc(.@npc_name$);
+				}
+			}
+		}
+	}
+	setnpctimer 0;
+end;
+}

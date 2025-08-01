@@ -1,0 +1,49 @@
+-	script	mall	-1,{
+OnInit:
+	bindatcmd "mall",strnpcinfo(3)+"::OnAtcommand";
+	end;
+OnAtcommand:
+	atcommand "@warp prontera 155 255";
+	end;
+}
+
+-	script	spam	-1,{
+OnInit:
+	bindatcmd "spam",strnpcinfo(3)+"::OnAtcommand";
+	end;
+OnAtcommand:
+	atcommand "@warp prontera 140 164";
+	end;
+}
+
+
+-	script	card	-1,{
+OnInit:
+	bindatcmd "card",strnpcinfo(3)+"::OnAtcommand";
+	end;
+OnAtcommand:
+	atcommand "@warp gonryun 159 179";
+	end;
+}
+
+-	script	event	-1,{
+OnInit:
+	bindatcmd "event",strnpcinfo(3)+"::OnAtcommand";
+	end;
+OnAtcommand:
+	atcommand "@warp prontera 156 217";
+	end;
+}
+
+-	script	woesched	-1,{
+OnInit:
+	bindatcmd "woesched",strnpcinfo(3)+"::OnAtcommand";
+	end;
+OnAtcommand:
+	dispbottom "[WoE Schedule]";
+	dispbottom "[FE WoE] Sunday - Thursday: 9-10 PM +8 GMT";
+	dispbottom "[SE WoE] Friday - Saturday: 10-11 PM +8 GMT";
+
+	end;
+}
+

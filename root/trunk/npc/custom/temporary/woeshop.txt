@@ -1,0 +1,20 @@
+//prontera,159,224,4	script	WoE Shop	769,{
+//	callshop "woe_shop",1;
+//
+//}
+//-	itemshop	woe_shop	-1,7539,40170:10,40172:10,40174:10,40212:20,40218:20,40033:50
+
+
+prontera,162,224,4	script	Food Shop	770,{
+	callshop "food_shop",1;
+
+}
+-	itemshop	food_shop	-1,7539,12075:2,12090:2,12080:2,12095:2,12100:2,12085:2
+
+
+
+prontera,159,224,4	script	WoE Shop	769,{
+	callshop "woe_shop",1;
+
+}
+-	itemshop	woe_shop	-1,7539,30064:1000,30065:700

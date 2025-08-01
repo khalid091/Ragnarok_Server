@@ -1,0 +1,67 @@
+//===== Hercules Script =======================================
+//= @autores (Automatic Resurrection)
+//= @autorescheck (check if enabled or disabled)
+//===== By: ==================================================
+//= Ridley
+//===== Compatible With: =====================================
+//= Hercules
+//===== Description: =========================================
+//= Revives players on a given map
+//============================================================
+
+-	script	atcmd_autores	FAKE_NPC,{
+
+	OnInit:
+		bindatcmd "autores", strnpcinfo(3) +"::OnAtcommanda", 7, 99;
+		bindatcmd "autorescheck", strnpcinfo(3) +"::OnAtcommandb", 7, 99;
+		end;
+		
+				
+	OnAtcommanda:
+		if(.active == 1) {
+			dispbottom "Auto Resurrection is now DISABLED";
+			.active = 0;
+				end;
+			}
+		if (.@atcmd_numparameters < 3) {
+			message strcharinfo(3), "Usage: "+ .@atcmd_command$ +"<map name> <X coordinate> <Y coordinate>";
+			message strcharinfo(3), .@atcmd_command$ +" failed.";
+				end;
+		}
+							
+			.map$ = .@atcmd_parameters$[0];
+			.mapx = .@atcmd_parameters$[1];
+			.mapy = .@atcmd_parameters$[2];
+			.active = 1;
+			dispbottom "Auto Resurrection now activated on "+.map$;
+			dispbottom "Respawn Point: ("+.mapx+","+.mapy+")";
+			dispbottom "Use again to disable";
+				end;
+			
+	OnAtcommandb:
+		if(.active == 1) {
+			dispbottom "Auto Resurrection is ENABLED";
+			dispbottom "Map: "+.map$;
+			dispbottom "Respawn Point: ("+.mapx+","+.mapy+")";
+				end;
+			} else {
+			dispbottom "Auto Resurrection is DISABLED";
+				end;
+		}
+		
+	OnPCDieEvent:
+		if(.active == 1) {
+			getmapxy(@mapname$,@mapx,@mapy,BL_PC);
+			if(@mapname$ == .map$) {
+				message strcharinfo(0),"AUTO REVIVING IN 5 SECONDS:";
+				sleep2 5000;
+				atcommand "@alive";
+				warp .map$,.mapx,.mapy;
+				end;
+			} else {
+				end;
+			}
+		} else {
+		end;
+		}
+}

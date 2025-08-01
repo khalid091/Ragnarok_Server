@@ -1,0 +1,44 @@
+prontera,164,170,5	script	Sex Changer	1_F_LIBRARYGIRL,{
+
+mes "[Escuriel]";
+mes "Do you want to change sex?";
+mes "It costs 5,000,000 zeny.";
+menu "Yes!",L_Yes,"No.",L_No;
+
+L_Yes:
+if (Class == Job_Dancer||Class == Job_Bard||Class == Job_Clown||Class == Job_Gypsy||Class == Job_Baby_Dancer||Class == Job_Baby_Bard) {
+next;
+mes "[Escuriel]";
+mes "Sorry, your job is not allowed to change sex.";
+close;
+}
+else
+next;
+mes "[Escuriel]";
+mes "Are you sure you want to change sex?";
+menu "Yeah",L_Sex,"No",L_Nosex;
+
+L_Sex:
+	        if (Zeny < 1000000){
+	mes "[Escuriel]";
+	mes "Sorry, you don't have enough Zeny.";
+	close;
+}
+goto L_changesex;
+
+L_changesex:
+set Zeny,(Zeny - 5000000);
+atcommand "@changecharsex";
+close;
+
+L_Nosex:
+close;
+
+L_No:
+close;
+
+}
+
+
+
+

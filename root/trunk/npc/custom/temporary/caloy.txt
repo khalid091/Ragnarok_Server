@@ -1,0 +1,40 @@
+jupe_ele,41,47,6	script	Test	434,{
+	@yaboi = rand(1,2);
+	if (@yaboi == 1) {
+	set @deeznuts,RDMOPT_VAR_STRAMOUNT;
+	} else {
+	set @deeznuts,RDMOPT_VAR_ATKPERCENT;
+}
+	@yaboi2 = rand(1,2);
+	if (@yaboi2 == 1) {
+	set @deeznuts2,RDMOPT_VAR_STRAMOUNT;
+	} else {
+	set @deeznuts2,RDMOPT_VAR_ATKPERCENT;
+}
+	@yaboi3 = rand(1,2);
+	if (@yaboi3 == 1) {
+	set @deeznuts3,RDMOPT_VAR_STRAMOUNT;
+	} else {
+	set @deeznuts3,RDMOPT_VAR_ATKPERCENT;
+}
+
+
+
+	setarray .@OptID[0], @deeznuts, @deeznuts2, @deeznuts3;
+	setarray .@OptVal[0], rand (1,2), rand (1,2), rand (1,2);
+	setarray .@OptParam[0],0,0,0;
+
+
+mes "Testing Testing.";
+menu "GO!",wew,"No.",awit;
+
+wew:
+//getitem3 30000,1,1,10,0,0,0,0,0,0,0,0,0;
+getitem3 30000,1,1,10,0,0,0,0,0,.@OptID,.@OptVal,.@OptParam;
+//getitem3 30000,1,1,10,0,0,0,0,0,VAR_STRAMOUNT,5,0;
+close;
+
+
+awit:
+close;
+}

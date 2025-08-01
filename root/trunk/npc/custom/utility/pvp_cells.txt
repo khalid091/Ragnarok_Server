@@ -1,0 +1,5 @@
+-	script	pvp_cells_	-1,{
+OnInit:
+	setcell "morocc",138,115,181,228,cell_pvp,1;
+	end;
+}

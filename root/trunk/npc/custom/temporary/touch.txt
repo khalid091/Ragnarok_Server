@@ -1,0 +1,9 @@
+prontera,155,183,4	script	Test2	81,0,0,{
+end;
+
+OnTouch:
+percentheal -100,-100;
+announce ""+strcharinfo(0)+" was eliminated!", bc_all;
+
+
+}

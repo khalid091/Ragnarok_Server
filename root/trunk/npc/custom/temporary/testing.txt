@@ -1,0 +1,49 @@
+//jupe_ele,42,40,5	script	Test	434,{
+//channel_chat("#event",""+ strcharinfo(0) +" Test");
+//OnPCKillEvent:
+//	if( strcharinfo(3) == "guild_vs3" )
+//		channel_chat("#pvp","strcharinfo(0)+" killed "+rid2name(killedrid)+" at "+strcharinfo(3)+".",0;
+//end;
+//}
+
+//OnPCKillEvent:
+//	if(strcharinfo(3) == "guild_vs3" || strcharinfo(3) == "guild_vs3")
+//channel_chat("#pvp",""+strcharinfo(0)+" killed "+rid2name(killedrid)+" at "+strcharinfo(3)+"");
+//end;
+
+//OnPCKillEvent:
+//	if( strcharinfo(3) == "guild_vs3" || strcharinfo(3) == "guild_vs3" )
+//		announce strcharinfo(0)+" killed "+rid2name(killedrid)+" at "+strcharinfo(3)+".",0;
+//	end;
+//}
+-	script	pvp_announce	-1,{
+OnPCKillEvent:
+if( strcharinfo(3) == "guild_vs3" || strcharinfo(3) == "guild_vs3" )
+	channel_chat("#pvp",""+strcharinfo(0)+" killed "+rid2name(killedrid)+" at "+strcharinfo(3)+"");
+end;
+}
+
+-	script	pvp_announce2	-1,{
+OnPCKillEvent:
+if( strcharinfo(3) == "job_knt" || strcharinfo(3) == "job_knt" )
+	channel_chat("#pvp",""+strcharinfo(0)+" killed "+rid2name(killedrid)+" at "+strcharinfo(3)+"");
+end;
+}
+
+
+//-	script	pvp_deadsavept	-1,{
+//OnPCDieEvent:
+//if( map == "guild_v3" )
+//if( map == "guild_v3" || map == "guild_vs3" )
+//warp "SavePoint",0,0;
+//dispbottom "Wew mahina.";
+//end;
+//}
+
+//-	script	pvp_deadsavept	-1,{
+//OnPCDieEvent:
+//if( strcharinfo(3) == "guild_vs3" )
+//sleep2 500;
+//warp "SavePoint", 0, 0;
+//end;
+//}

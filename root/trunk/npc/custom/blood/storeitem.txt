@@ -1,0 +1,19 @@
+-	script	storeitem	-1,{
+
+function	getstoreitemHelp	{
+	dispbottom "Command Usage : ";
+	dispbottom "@storeitem <itemid>";
+	dispbottom "@storeitem <itemid> <itemid>";
+	dispbottom "@storeitem <itemid> <itemid> <itemid>";
+	dispbottom "@storeitem <itemid> <itemid> <itemid> <itemid>";
+	dispbottom "@storeitem <itemid> <itemid> <itemid> <itemid> <itemid>";
+}
+
+OnInit:
+	bindatcmd "storeitem",strnpcinfo(3)+"::OnAtcommand";
+	end;
+
+OnAtcommand:
+	switch(.@atcmd_numparameters) {
+		case 1: .@item_id = atoi(.@atcmd_parameters$[0]);
+				if(countitem(.@item_id) >= 1) {

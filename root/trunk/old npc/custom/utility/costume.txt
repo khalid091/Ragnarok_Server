@@ -1,0 +1,185 @@
+-	script	Costume Clown	-1,{
+function payment_select; function payment_process; function payment_verify;
+function payment_cancel; function IsBound;
+
+	mes "[Costume Converter]";
+	mes "Here you can convert your headgears into a Costume Headgear or restore to its Original form.";
+	mes "Each transaction will cost 1 Costume Ticket.";
+	switch(select("I want to convert.:I want to restore.:No thanks.")) {
+	case 1:
+			payment_select;
+			next;
+			mes "[Costume Converter]";
+			mes "Please, select what to convert.";
+			mes "Remember, cards and refine will be removed.";
+			next;
+				setarray .@Position$[1],"Top","Mid","Low";
+				setarray .@Position[1],     EQI_HEAD_TOP,    EQI_HEAD_MID,   EQI_HEAD_LOW;
+				set .@Menu$,"";
+			for( set .@i, 1; .@i < 5; set .@i, .@i + 1 )
+			{
+				if( getequipisequiped(.@Position[.@i]) )
+				set .@Menu$, .@Menu$ + .@Position$[.@i] + "-" + "[" + getequipname(.@Position[.@i]) + "]";
+				set .@Menu$, .@Menu$ + ":";
+			}
+			set .@Part, .@Position[ select(.@Menu$) ];
+			set .@id, getequipid(.@Part);
+			set .@ref, getequiprefinerycnt(.@Part);
+			if( !getequipisequiped(.@Part) )
+			{
+				mes "[Costume Converter]";
+				mes "Your not wearing anything there...";
+				close;
+			}
+			mes "[Costume Converter]";
+			mes "You want to Costume your " + getitemname(getequipid(.@Part)) + "?";
+			next;
+			if( select("Yes, proceed:No, I am sorry.") == 2 )
+			{
+				mes "[Costume Converter]";
+				mes "Need some time to think about it, huh?";
+				mes "Alright, I can understand.";
+				close;
+			}
+			for(set .@i,0; .@i<4; set .@i,.@i+1)
+				set .@slot[.@i], getequipcardid(.@Part,.@i);
+			if (.@slot[0]>4000 && .@slot[0]<5000) { // If it has card don't convert
+				mes "[Costume Converter]";
+				mes "A card? Here?!";
+				mes "As I said before, I don't convert headgear with cards.";
+				//emotion e_hmm;
+				close;
+			}
+			getinventorylist;
+			for(set .@i,0; .@i<@inventorylist_count; set .@i,.@i+1)
+				if (@inventorylist_expire[.@i] != 0 && @inventorylist_equip[.@i] != 0) { // If rental don't convert
+				mes "[Costume Converter]";
+				mes "Sorry, I don't convert a rental headgear!";
+				//emotion e_hmm;
+				close;
+				}
+				if (.@ref > 0) { // If refine don't convert
+				mes "[Costume Converter]";
+				mes "Sorry please keep in mind.";
+				mes "I don't convert headgear with refine.";
+				//emotion e_hmm;
+				close;
+				}
+			if (!countitem(.@id)) { 
+				mes "[Costume Converter]";
+				mes "Where is "+getitemname(@id)+"...?";
+				npctalk "You're a snoozy cheater!";
+				logmes "CHEATER: Tried to sign an item not having it: "+getitemname(@id);
+				//emotion e_wah;
+				close;
+			}
+            if (IsBound(getequipid(.@Part))){
+				mes @header$;
+				mes "You cannot convert bound or rental items.";
+				close;
+			}
+			payment_verify;
+			payment_process;
+			costume .@Part; // Convert the Headgear
+			mes "[Costume Converter]";
+			mes "Done, enjoy your costume headgear.";
+			close;
+	case 2:
+			next;
+			payment_select;
+			mes "Please, select what to restore.";
+			mes "Remember, I will only restore it back without refine and cards.";
+			next;
+				setarray .@Position$[1],"Top","Mid","Low";
+				setarray .@Position[1],     10,    11,   12;
+				set .@Menu$,"";
+			for( set .@i, 1; .@i < 5; set .@i, .@i + 1 )
+			{
+				if( getequipisequiped(.@Position[.@i]) )
+				set .@Menu$, .@Menu$ + .@Position$[.@i] + "-" + "[" + getequipname(.@Position[.@i]) + "]";
+				set .@Menu$, .@Menu$ + ":";
+			}
+			set .@Part, .@Position[ select(.@Menu$) ];
+			if( !getequipisequiped(.@Part) )
+			{
+				mes "[Costume Converter]";
+				mes "Your not wearing anything there...";
+				close;
+			}
+			mes "[Costume Converter]";
+			mes "You want to restore your " + getitemname(getequipid(.@Part)) + "?";
+			next;
+			if( select("Yes, proceed:No, I am sorry.") == 2 )
+			{
+				mes "[Costume Converter]";
+				mes "Need some time to think about it, huh?";
+				mes "Alright, I can understand.";
+				close;
+			}
+            if (IsBound(getequipid(.@Part))){
+				mes @header$;
+				mes "You cannot restore bound or rental items.";
+				close;
+			}
+
+			payment_verify;
+			payment_process;
+
+			a = getequipid(.@Part);			
+			delitem a,1;
+			getitem a,1;
+			
+			mes "[Costume Converter]";
+			mes "Done, enjoy your restored headgear.";
+			close;
+	case 3:
+		mes "[Costume Converter]";
+		mes "Very well. Return at once if you seek my services.";
+		close;
+	}
+function	payment_select	{
+	// payment selection
+	set @costume_currency,40002;
+	set @costume_price,1;
+	payment_verify;
+	return;
+}
+
+function	payment_process	{
+	// payment process
+	delitem @costume_currency,@costume_price;
+	return;
+}
+
+function	payment_verify	{
+	// verify if player has enough currency
+	if(countitem(@costume_currency) < @costume_price){
+		payment_cancel;
+	}
+	return;
+}
+
+function	payment_cancel	{
+	// tells that player has not enough currency and cancel
+	next;
+	mes "[Costume Converter]";
+	mes "Sorry, you do not have enough requirements";
+	close;
+}
+function	IsBound	{
+	getinventorylist;
+	freeloop(1);
+	for (.@j = 0; .@j < @inventorylist_count; .@j++) {
+		if (getarg(0) == @inventorylist_id[.@j] && (@inventorylist_bound[.@j] || @inventorylist_expire[.@j] > 0))
+			return 1;
+	}
+	freeloop(0);
+	return 0;
+}
+}
+// --------------------------------------------------------------------------
+// Use duplicates to put your npc on different cities
+// --------------------------------------------------------------------------
+//jupe_ele,39,48,5	duplicate(Costume Clown)	Costume Converter#1	899
+//moc_para01,36,184,5	duplicate(Costume Clown)	Costume Converter#2	556
+prontera,149,184,5	duplicate(Costume Clown)	Costume Converter#2	556

@@ -1,0 +1,186 @@
+//===== Technoken Script =========================================
+//= Login Settings
+//====== Author: =================================================
+//= Technoken
+//====== Requested By: ============================================
+//= Dysent#8994 : EggRO
+//===== Current Version: =========================================
+//= 1.0
+//===== Compatible With: =========================================
+//= rAthena
+//===== Description: =============================================
+//= Automaticall enable autoloot, channel chats, killnotify
+//  on login
+//===== Additional Comments: =====================================
+//=
+//=  This is a private paid modified script
+//=        Please do not redistribute
+//=
+//===== Changelogs: ================================================
+//= 1.0 Initial
+//=================================================================
+-	script	login_settings	-1,{
+	end;
+
+OnInit:
+	bindatcmd "loginsettings",strnpcinfo(3)+"::OnLoginSettings";
+	end;
+
+OnPCLoginEvent:
+	if(LS_AutolootRate)
+		atcommand "@autoloot "+LS_AutolootRate;
+	if(LS_Join_IRC)
+		atcommand "@join #main";
+	if(LS_Join_Trade)
+		atcommand "@join #trade";
+	if(LS_Join_Ally)
+		atcommand "@join #ally";
+	if(LS_Join_BG)
+		atcommand "@join #pvp";
+	if(LS_Join_Event)
+		atcommand "@join #event";
+	if(LS_KillNotify) {
+		if(LS_KillNotify&1) .@options$ += "B";
+		if(LS_KillNotify&2) .@options$ += "G";
+		if(LS_KillNotify&4) .@options$ += "P";
+		atcommand "@killnotify "+.@options$;
+	}
+	if(LS_NoAsk)
+		atcommand "@noask";
+	if(LS_PetLoot)
+		atcommand "@petloot";
+	if(LS_ShowExp)
+		atcommand "@showexp";
+	if(LS_SkillNotify)
+		atcommand "@skillnotify";
+	end;
+
+OnLoginSettings:
+	.@name$ = strcharinfo(0);
+	while(1) {
+		if(LS_KillNotify != 0) {
+			.@mode$ = "";
+			if(LS_KillNotify&1) .@mode$ += "[BG]";
+			if(LS_KillNotify&2) .@mode$ += "[GVG]";
+			if(LS_KillNotify&4) .@mode$ += "[PVP]";
+			if(.@display == true && .@mode$ != "")
+				message .@name$, "@killnotify will be set to mode "+.@mode$+" upon login";
+			.@display = false;
+		}
+		mes "[^FFA500Login Settings^000000]";
+		mes "Welcome to your Login";
+		mes "Settings. What would";
+		mes "you like to configure?";
+		next;
+		switch(select(
+			"Toggle @autoloot ["+(LS_AutolootRate?"^00FF00"+LS_AutolootRate+"%":"^FF0000OFF")+"^000000]",
+			"Toggle @join #main ["+(LS_Join_IRC?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Toggle @join #trade ["+(LS_Join_Trade?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Toggle @join #ally ["+(LS_Join_Ally?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Toggle @join #pvp ["+(LS_Join_BG?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Toggle @join #event ["+(LS_Join_Event?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Toggle @killnotify ["+(LS_KillNotify!=0?"^00FF00"+.@mode$:"^FF0000OFF")+"^000000]",
+			"Toggle @noask ["+(LS_NoAsk?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Toggle @petloot ["+(LS_PetLoot?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Toggle @showexp ["+(LS_ShowExp?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Toggle @skillnotify ["+(LS_SkillNotify?"^00FF00ON":"^FF0000OFF")+"^000000]",
+			"Information",
+			"^777777Close Window^000000"
+		)) {
+			case 1: // autoloot
+				mes "[^FFA500Login Settings^000000]";
+				mes "Input @autoloot rate:";
+				mes "(0-100)";
+				next;
+				input LS_AutolootRate, 0, 100;
+				message .@name$, "@autoloot will be set to '"+LS_AutolootRate+"%' upon login";
+				break;
+			case 2: 
+				LS_Join_IRC = LS_Join_IRC ? 0 : 1;
+				if(LS_Join_IRC)
+					message .@name$, "@join #main will now activate upon login";
+				break;
+			case 3: 
+				LS_Join_Trade = LS_Join_Trade ? 0 : 1;
+				if(LS_Join_Trade)
+					message .@name$, "@join #trade will now activate upon login";
+				break;
+			case 4: 
+				LS_Join_Ally = LS_Join_Ally ? 0 : 1;
+				if(LS_Join_Ally)
+					message .@name$, "@join #ally will now activate upon login";
+				break;
+			case 5: 
+				LS_Join_BG = LS_Join_BG ? 0 : 1;
+				if(LS_Join_BG)
+					message .@name$, "@join #pvp will now activate upon login";
+				break;
+			case 6: 
+				LS_Join_Event = LS_Join_Event ? 0 : 1;
+				if(LS_Join_Event)
+					message .@name$, "@join #event will now activate upon login";
+				break;
+			case 7: // Killnotify
+				.@loop = true;
+				do {
+					mes "[^FFA500Login Settings^000000]";
+					mes "Toggle Kill / Death Notification.";
+					mes "BG:   ["+(LS_KillNotify&1?"^00FF00ON":"^FF0000OFF")+"^000000]";
+					mes "GVG: ["+(LS_KillNotify&2?"^00FF00ON":"^FF0000OFF")+"^000000]";
+					mes "PVP: ["+(LS_KillNotify&4?"^00FF00ON":"^FF0000OFF")+"^000000]";
+					next;
+					switch(select(
+						"Toggle BG",
+						"Toggle GVG",
+						"Toggle PVP",
+						"^0000FFBack to Main Menu^000000"
+					)) {
+						case 1: if(LS_KillNotify&1) LS_KillNotify -= 1; else LS_KillNotify |= 1; break;
+						case 2: if(LS_KillNotify&2) LS_KillNotify -= 2; else LS_KillNotify |= 2; break;
+						case 3: if(LS_KillNotify&4) LS_KillNotify -= 4; else LS_KillNotify |= 4; break;
+						case 4: .@loop = false; break;
+					}
+				} while(.@loop);
+				.@display = true;
+				break;
+			case 8: 
+				LS_NoAsk = LS_NoAsk ? 0 : 1;
+				if(LS_NoAsk)
+					message .@name$, "@noask will now activate upon login";
+				break;
+			case 9: 
+				LS_PetLoot = LS_PetLoot ? 0 : 1;
+				if(LS_PetLoot)
+					message .@name$, "@petloot will now activate upon login";
+				break;
+			case 10: 
+				LS_ShowExp = LS_ShowExp ? 0 : 1;
+				if(LS_ShowExp)
+					message .@name$, "@showexp will now activate upon login";
+				break;
+			case 11: 
+				LS_SkillNotify = LS_SkillNotify ? 0 : 1;
+				if(LS_SkillNotify)
+					message .@name$, "@skillnotify will now activate upon login";
+				break;
+			case 12: // Information
+				mes "[^FFA500Login Settings^000000]";
+				mes "The Login Settings function";
+				mes "allows you to automatically";
+				mes "use certain @commands";
+				mes "upon login";
+				next;
+				mes "[^FFA500Login Settings^000000]";
+				mes "Just turn the ones you";
+				mes "like on, and the next";
+				mes "time you login, they will";
+				mes "automatically activate";
+				mes "for you.";
+				next;
+				break;
+			case 13:
+			default:
+				close;
+		}
+	}
+}

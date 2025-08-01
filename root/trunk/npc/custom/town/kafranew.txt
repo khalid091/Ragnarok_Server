@@ -1,0 +1,440 @@
+//== Kafra =============================================
+prontera,150,193,5	script	Kafra	4_F_DRKAFRA01,{
+	cutin "kafra_do01",2;
+	
+	
+	mes "[Kafra]";
+	mes "Hm...?";
+	mes "Oh, welcome to";
+	mes "Prontera.";
+	mes "Did you need something?";
+	next;
+	switch(select("Save", "Use Storage", "Rent a Pushcart", "Cancel")) {
+	case 1:
+		mes "[Kafra]";
+		mes "Your Respawn Point has";
+		mes "been saved here, in";
+		mes "Prontera. Thank you.";
+		next;
+		savepoint "prontera",155,186;
+		mes "[Kafra]";
+		mes "Please make use of";
+		mes "the Kafra Services that are";
+		mes "available throughout all of";
+		mes "Rune Midgard. Thank you for";
+		mes "visiting Prontera.";
+		close2;
+		break;
+	case 2:
+		if (Zeny < 20) {
+			mes "[Kafra]";
+			mes "Excuse me, but it";
+			mes "seems that you don't";
+			mes "have the 20 zeny to pay";
+			mes "the Storage access fee...";
+			close;
+		}
+		mes "[Kafra]";
+		mes "Although this facility is";
+		mes "exclusively intended for";
+		mes "the training of Kafra Employee";
+		mes "and administrative functions,";
+		mes "I'll access your Storage for you.";
+		next;
+		Zeny -= 20;
+		RESRVPTS += (20/5);
+		mes "[Kafra]";
+		mes "In the future, please";
+		mes "ask the Kafra Employee on";
+		mes "duty if you wish to use";
+		mes "any of the Kafra Services.";
+		mes "Thank you for your patronage.";
+		callfunc("F_CheckKafCode");    //check your storage password, if set
+		close2;
+		openstorage;
+		break;
+	case 3:
+		mes "[Kafra]";
+		mes "My apologies, but I'm";
+		mes "not on duty. I'd assist you";
+		mes "if I could, but actually don't";
+		mes "have any available Pushcarts.";
+		mes "Why don't you ask another Kafra";
+		mes "Employee for assistance?";
+		next;
+		mes "[Kafra]";
+		mes "Kafra Employees are";
+		mes "stationed all over the";
+		mes "Rune Midgard continent,";
+		mes "and you should be able to find";
+		mes "plenty outside in Al De Baran.";
+		close2;
+		break;
+	case 4:
+		mes "[Kafra]";
+		mes "^666666*Whew...*^000000";
+		mes "Great, because I'm";
+		mes "actually on my break";
+		mes "right now. Choosing";
+		mes "''Cancel'' was a good";
+		mes "move on your part.";
+		close2;
+		break;
+	}
+	cutin "",255;
+	end;
+}
+
+//== Kafra Gonryun =============================================
+gonryun,162,122,4	script	Kafra	4_F_DRKAFRA01,{
+OnInit:
+	waitingroom "Trolls Savepoint",0;
+	cutin "kafra_do01",2;
+	
+	
+	mes "[Kafra]";
+	mes "Hm...?";
+	mes "Oh, welcome to";
+	mes "Gonryun.";
+	mes "Did you need something?";
+	next;
+	switch(select("Save", "Use Storage", "Rent a Pushcart", "Cancel")) {
+	case 1:
+		mes "[Kafra]";
+		mes "Your Respawn Point has";
+		mes "been saved here, in";
+		mes "Gonryun. Thank you.";
+		next;
+		savepoint "gonryun",159,116;
+		mes "[Kafra]";
+		mes "Please make use of";
+		mes "the Kafra Services that are";
+		mes "available throughout all of";
+		mes "Rune Midgard. Thank you for";
+		mes "visiting Gonryun.";
+		close2;
+		break;
+	case 2:
+		if (Zeny < 20) {
+			mes "[Kafra]";
+			mes "Excuse me, but it";
+			mes "seems that you don't";
+			mes "have the 20 zeny to pay";
+			mes "the Storage access fee...";
+			close;
+		}
+		mes "[Kafra]";
+		mes "Although this facility is";
+		mes "exclusively intended for";
+		mes "the training of Kafra Employee";
+		mes "and administrative functions,";
+		mes "I'll access your Storage for you.";
+		next;
+		Zeny -= 20;
+		RESRVPTS += (20/5);
+		mes "[Kafra]";
+		mes "In the future, please";
+		mes "ask the Kafra Employee on";
+		mes "duty if you wish to use";
+		mes "any of the Kafra Services.";
+		mes "Thank you for your patronage.";
+		callfunc("F_CheckKafCode");    //check your storage password, if set
+		close2;
+		openstorage;
+		break;
+	case 3:
+		mes "[Kafra]";
+		mes "My apologies, but I'm";
+		mes "not on duty. I'd assist you";
+		mes "if I could, but actually don't";
+		mes "have any available Pushcarts.";
+		mes "Why don't you ask another Kafra";
+		mes "Employee for assistance?";
+		next;
+		mes "[Kafra]";
+		mes "Kafra Employees are";
+		mes "stationed all over the";
+		mes "Rune Midgard continent,";
+		mes "and you should be able to find";
+		mes "plenty outside in Al De Baran.";
+		close2;
+		break;
+	case 4:
+		mes "[Kafra]";
+		mes "^666666*Whew...*^000000";
+		mes "Great, because I'm";
+		mes "actually on my break";
+		mes "right now. Choosing";
+		mes "''Cancel'' was a good";
+		mes "move on your part.";
+		close2;
+		break;
+	}
+	cutin "",255;
+	end;
+}
+
+//== Kafra Geffen Egg =============================================
+geffen,143,56,4	script	Kafra	4_F_DRKAFRA01,{
+OnInit:
+	waitingroom "Egg Savepoint",0;
+	cutin "kafra_do01",2;
+	
+	
+	mes "[Kafra]";
+	mes "Hm...?";
+	mes "Oh, welcome to";
+	mes "Geffen.";
+	mes "Did you need something?";
+	next;
+	switch(select("Save", "Use Storage", "Rent a Pushcart", "Cancel")) {
+	case 1:
+		mes "[Kafra]";
+		mes "Your Respawn Point has";
+		mes "been saved here, in";
+		mes "Geffen. Thank you.";
+		next;
+		savepoint "geffen",139,48;
+		mes "[Kafra]";
+		mes "Please make use of";
+		mes "the Kafra Services that are";
+		mes "available throughout all of";
+		mes "Rune Midgard. Thank you for";
+		mes "visiting Geffen.";
+		close2;
+		break;
+	case 2:
+		if (Zeny < 20) {
+			mes "[Kafra]";
+			mes "Excuse me, but it";
+			mes "seems that you don't";
+			mes "have the 20 zeny to pay";
+			mes "the Storage access fee...";
+			close;
+		}
+		mes "[Kafra]";
+		mes "Although this facility is";
+		mes "exclusively intended for";
+		mes "the training of Kafra Employee";
+		mes "and administrative functions,";
+		mes "I'll access your Storage for you.";
+		next;
+		Zeny -= 20;
+		RESRVPTS += (20/5);
+		mes "[Kafra]";
+		mes "In the future, please";
+		mes "ask the Kafra Employee on";
+		mes "duty if you wish to use";
+		mes "any of the Kafra Services.";
+		mes "Thank you for your patronage.";
+		callfunc("F_CheckKafCode");    //check your storage password, if set
+		close2;
+		openstorage;
+		break;
+	case 3:
+		mes "[Kafra]";
+		mes "My apologies, but I'm";
+		mes "not on duty. I'd assist you";
+		mes "if I could, but actually don't";
+		mes "have any available Pushcarts.";
+		mes "Why don't you ask another Kafra";
+		mes "Employee for assistance?";
+		next;
+		mes "[Kafra]";
+		mes "Kafra Employees are";
+		mes "stationed all over the";
+		mes "Rune Midgard continent,";
+		mes "and you should be able to find";
+		mes "plenty outside in Al De Baran.";
+		close2;
+		break;
+	case 4:
+		mes "[Kafra]";
+		mes "^666666*Whew...*^000000";
+		mes "Great, because I'm";
+		mes "actually on my break";
+		mes "right now. Choosing";
+		mes "''Cancel'' was a good";
+		mes "move on your part.";
+		close2;
+		break;
+	}
+	cutin "",255;
+	end;
+}
+//== Kafra Geffen Pandesal =============================================
+geffen,89,64,4	script	Kafra	4_F_DRKAFRA01,{
+OnInit:
+	waitingroom "Pandesal Savepoint",0;
+	cutin "kafra_do01",2;
+	
+	
+	mes "[Kafra]";
+	mes "Hm...?";
+	mes "Oh, welcome to";
+	mes "Geffen.";
+	mes "Did you need something?";
+	next;
+	switch(select("Save", "Use Storage", "Rent a Pushcart", "Cancel")) {
+	case 1:
+		mes "[Kafra]";
+		mes "Your Respawn Point has";
+		mes "been saved here, in";
+		mes "Geffen. Thank you.";
+		next;
+		savepoint "geffen",86,55;
+		mes "[Kafra]";
+		mes "Please make use of";
+		mes "the Kafra Services that are";
+		mes "available throughout all of";
+		mes "Rune Midgard. Thank you for";
+		mes "visiting Geffen.";
+		close2;
+		break;
+	case 2:
+		if (Zeny < 20) {
+			mes "[Kafra]";
+			mes "Excuse me, but it";
+			mes "seems that you don't";
+			mes "have the 20 zeny to pay";
+			mes "the Storage access fee...";
+			close;
+		}
+		mes "[Kafra]";
+		mes "Although this facility is";
+		mes "exclusively intended for";
+		mes "the training of Kafra Employee";
+		mes "and administrative functions,";
+		mes "I'll access your Storage for you.";
+		next;
+		Zeny -= 20;
+		RESRVPTS += (20/5);
+		mes "[Kafra]";
+		mes "In the future, please";
+		mes "ask the Kafra Employee on";
+		mes "duty if you wish to use";
+		mes "any of the Kafra Services.";
+		mes "Thank you for your patronage.";
+		callfunc("F_CheckKafCode");    //check your storage password, if set
+		close2;
+		openstorage;
+		break;
+	case 3:
+		mes "[Kafra]";
+		mes "My apologies, but I'm";
+		mes "not on duty. I'd assist you";
+		mes "if I could, but actually don't";
+		mes "have any available Pushcarts.";
+		mes "Why don't you ask another Kafra";
+		mes "Employee for assistance?";
+		next;
+		mes "[Kafra]";
+		mes "Kafra Employees are";
+		mes "stationed all over the";
+		mes "Rune Midgard continent,";
+		mes "and you should be able to find";
+		mes "plenty outside in Al De Baran.";
+		close2;
+		break;
+	case 4:
+		mes "[Kafra]";
+		mes "^666666*Whew...*^000000";
+		mes "Great, because I'm";
+		mes "actually on my break";
+		mes "right now. Choosing";
+		mes "''Cancel'' was a good";
+		mes "move on your part.";
+		close2;
+		break;
+	}
+	cutin "",255;
+	end;
+}
+//== Kafra Geffen Carnage =============================================
+ayothaya,145,121,6	script	Kafra	4_F_DRKAFRA01,{
+OnInit:
+	waitingroom "Carnage Savepoint",0;
+	cutin "kafra_do01",2;
+	
+	
+	mes "[Kafra]";
+	mes "Hm...?";
+	mes "Oh, welcome to";
+	mes "Ayothaya.";
+	mes "Did you need something?";
+	next;
+	switch(select("Save", "Use Storage", "Rent a Pushcart", "Cancel")) {
+	case 1:
+		mes "[Kafra]";
+		mes "Your Respawn Point has";
+		mes "been saved here, in";
+		mes "Ayothaya. Thank you.";
+		next;
+		savepoint "ayothaya",150,117;
+		mes "[Kafra]";
+		mes "Please make use of";
+		mes "the Kafra Services that are";
+		mes "available throughout all of";
+		mes "Rune Midgard. Thank you for";
+		mes "visiting Ayothaya.";
+		close2;
+		break;
+	case 2:
+		if (Zeny < 20) {
+			mes "[Kafra]";
+			mes "Excuse me, but it";
+			mes "seems that you don't";
+			mes "have the 20 zeny to pay";
+			mes "the Storage access fee...";
+			close;
+		}
+		mes "[Kafra]";
+		mes "Although this facility is";
+		mes "exclusively intended for";
+		mes "the training of Kafra Employee";
+		mes "and administrative functions,";
+		mes "I'll access your Storage for you.";
+		next;
+		Zeny -= 20;
+		RESRVPTS += (20/5);
+		mes "[Kafra]";
+		mes "In the future, please";
+		mes "ask the Kafra Employee on";
+		mes "duty if you wish to use";
+		mes "any of the Kafra Services.";
+		mes "Thank you for your patronage.";
+		callfunc("F_CheckKafCode");    //check your storage password, if set
+		close2;
+		openstorage;
+		break;
+	case 3:
+		mes "[Kafra]";
+		mes "My apologies, but I'm";
+		mes "not on duty. I'd assist you";
+		mes "if I could, but actually don't";
+		mes "have any available Pushcarts.";
+		mes "Why don't you ask another Kafra";
+		mes "Employee for assistance?";
+		next;
+		mes "[Kafra]";
+		mes "Kafra Employees are";
+		mes "stationed all over the";
+		mes "Rune Midgard continent,";
+		mes "and you should be able to find";
+		mes "plenty outside in Al De Baran.";
+		close2;
+		break;
+	case 4:
+		mes "[Kafra]";
+		mes "^666666*Whew...*^000000";
+		mes "Great, because I'm";
+		mes "actually on my break";
+		mes "right now. Choosing";
+		mes "''Cancel'' was a good";
+		mes "move on your part.";
+		close2;
+		break;
+	}
+	cutin "",255;
+	end;
+}

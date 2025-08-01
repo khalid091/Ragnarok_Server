@@ -1,0 +1,60 @@
+//===== rAthena Script =============================================
+//= Punching Bag NPC
+//===== By: ========================================================
+//= Secretdataz
+//===== Current Version: ===========================================
+//= 0.2
+//===== Changelog: =================================================
+//= 0.1 Initial commit
+//= 0.2 Add MD_KNOCKBACK_IMMUNE
+//===== Compatible With: ===========================================
+//= rAthena Project
+//===== Additional Comments: =======================================
+//= When duplicating this NPC. Only use NUMBER after the # [secret]
+//==================================================================
+-	script	Punching Bag	FAKE_NPC,{
+OnInit:
+	.mobid = monster("prontera",137,169, "Punching Bag", 1905, 1, "Punching Bag::OnInit");
+	setunitdata .mobid, UDT_MAXHP, 2000000000;
+OnTimer10000:
+	setunitdata .mobid, UDT_HP, 2000000000;
+	initnpctimer;
+	end;
+}
+
+-	script	Punching Bag	FAKE_NPC,{
+OnInit:
+	.mobid = monster("prontera",133,169, "Punching Bag", 1905, 1, "Punching Bag::OnInit");
+	setunitdata .mobid, UDT_MAXHP, 2000000000;
+OnTimer10000:
+	setunitdata .mobid, UDT_HP, 2000000000;
+	initnpctimer;
+	end;
+}
+
+-	script	Punching Bag	FAKE_NPC,{
+OnInit:
+	.mobid = monster("prontera",141,169, "Punching Bag", 1905, 1, "Punching Bag::OnInit");
+	setunitdata .mobid, UDT_MAXHP, 2000000000;
+OnTimer10000:
+	setunitdata .mobid, UDT_HP, 2000000000;
+	initnpctimer;
+	end;
+}
+
+
+-	script	Punching Bag	FAKE_NPC,{
+OnInit:
+	.mobid = monster("prontera",145,169, "Punching Bag", 1905, 1, "Punching Bag::OnInit");
+	setunitdata .mobid, UDT_MAXHP, 2000000000;
+OnTimer10000:
+	setunitdata .mobid, UDT_HP, 2000000000;
+	initnpctimer;
+	end;
+}
+
+
+//prontera,137,169,0	duplicate(PunchingBag#0)	PunchingBag#1	844
+//prontera,141,169,0	duplicate(PunchingBag#0)	PunchingBag#2	844
+//prontera,145,169,0	duplicate(PunchingBag#0)	PunchingBag#3	844
+//prontera,133,169,0	duplicate(PunchingBag#0)	PunchingBag#4	844

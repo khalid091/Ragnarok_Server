@@ -1,0 +1,32 @@
+-	script	getstorage	-1,{
+
+function	getstorageHelp	{
+	dispbottom "Command Usage : ";
+	dispbottom "@getstorage <itemid> <quantity>";
+}
+
+OnInit:
+	bindatcmd "getstorage",strnpcinfo(3)+"::OnAtcommand";
+	end;
+
+OnAtcommand:
+	switch(.@atcmd_numparameters) {
+		case 1: getstorageHelp();
+			end;
+
+		case 2: .@item_id = atoi(.@atcmd_parameters$[0]);
+			.@amount = (.@amount = atoi(.@atcmd_parameters$[1]));
+
+				if(storagecountitem(.@item_id)  >= .@amount) {
+					getitem .@item_id, .@amount;
+					storagedelitem .@item_id, .@amount;
+				} else {
+					dispbottom "@getstorage "+getitemname(.@item_id)+" failed. Not enough in storage.";
+				}
+	end;
+		default:
+			getstorageHelp();
+			end;
+	}
+end;
+}
